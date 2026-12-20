@@ -57,7 +57,7 @@
     "@hono/zod-validator": "^0.8.0",
     "@prisma/client": "^5.15.0",
     "@reaatech/prompt-version-control-shared": "workspace:*",
-    "hono": "^4.12.23",
+    "hono": "^4.13.16",
     "ioredis": "^5.11.0",
     "pino": "^9.0.0",
     "pino-pretty": "^11.0.0",
