@@ -12,7 +12,7 @@ const router = new Hono();
 router.use('*', authMiddleware);
 
 const RenderSchema = z.object({
-  variables: z.record(z.string()).optional(),
+  variables: z.record(z.string(), z.string()).optional(),
 });
 
 router.post('/prompts/:id/versions/:number/render', zValidator('json', RenderSchema), async (c) => {

@@ -20,18 +20,11 @@
   ],
   "type": "module",
   "engines": {
-    "node": ">=22"
+    "node": ">=22.18.0",
+    "pnpm": ">=12.30.1"
   },
   "bin": {
     "pvc": "./dist/index.js"
-  },
-  "main": "./dist/index.js",
-  "types": "./dist/index.d.ts",
-  "exports": {
-    ".": {
-      "types": "./dist/index.d.ts",
-      "import": "./dist/index.js"
-    }
   },
   "files": [
     "dist",
@@ -41,7 +34,7 @@
     "access": "public"
   },
   "scripts": {
-    "build": "tsc",
+    "build": "tsup src/index.ts --format cjs,esm --dts --clean",
     "dev": "tsx watch src/index.ts",
     "test": "vitest run",
     "test:coverage": "vitest run --coverage",
@@ -52,12 +45,13 @@
     "@reaatech/prompt-version-control": "workspace:*",
     "clipanion": "^4.0.0-rc.4",
     "typanion": "^3.14.0",
-    "zod": "^3.22.0"
+    "zod": "^4.6.7"
   },
   "devDependencies": {
-    "@types/node": "^25.9.1",
-    "tsx": "^4.22.3",
-    "typescript": "^5.8.3",
-    "vitest": "^3.2.6"
+    "@types/node": "^26.6.12",
+    "tsx": "^4.23.16",
+    "typescript": "npm:@typescript/typescript6@6.0.2",
+    "vitest": "^5.1.2",
+    "tsup": "^9.0.0"
   }
 }

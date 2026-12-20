@@ -5,7 +5,7 @@ services:
       dockerfile: deployments/docker/Dockerfile
       target: dev
     ports:
-      - '3000:3000'
+      - "3000:3000"
     environment:
       NODE_ENV: development
       DATABASE_URL: postgresql://postgres:postgres@db:5432/pvc
@@ -20,7 +20,7 @@ services:
       - ../../packages/server/src:/app/packages/server/src
       - ../../packages/shared/src:/app/packages/shared/src
       - ../../docs:/app/docs
-    command: ['pnpm', '--filter', '@reaatech/prompt-version-control-server', 'dev']
+    command: ["pnpm", "--filter", "@reaatech/prompt-version-control-server", "dev"]
 
   db:
     image: postgres:16-alpine
@@ -29,11 +29,11 @@ services:
       POSTGRES_PASSWORD: postgres
       POSTGRES_DB: pvc
     ports:
-      - '5432:5432'
+      - "5432:5432"
     volumes:
       - postgres_data:/var/lib/postgresql/data
     healthcheck:
-      test: ['CMD-SHELL', 'pg_isready -U postgres']
+      test: ["CMD-SHELL", "pg_isready -U postgres"]
       interval: 5s
       timeout: 5s
       retries: 5
@@ -41,7 +41,7 @@ services:
   redis:
     image: redis:7-alpine
     ports:
-      - '6379:6379'
+      - "6379:6379"
     volumes:
       - redis_data:/data
 

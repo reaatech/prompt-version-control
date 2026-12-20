@@ -6,13 +6,13 @@ replicaCount: 2
 
 image:
   repository: ghcr.io/reaatech/prompt-version-control/server
-  tag: 'latest'
+  tag: "latest"
   pullPolicy: IfNotPresent
 
 imagePullSecrets: []
 
-nameOverride: ''
-fullnameOverride: ''
+nameOverride: ""
+fullnameOverride: ""
 
 serviceAccount:
   # Specifies whether a service account should be created
@@ -21,7 +21,7 @@ serviceAccount:
   annotations: {}
   # The name of the service account to use.
   # If not set and create is true, a name is generated using the fullname template
-  name: ''
+  name: ""
 
 podAnnotations: {}
 
@@ -48,7 +48,7 @@ ingress:
   enabled: false
   className: nginx
   annotations:
-    nginx.ingress.kubernetes.io/ssl-redirect: 'true'
+    nginx.ingress.kubernetes.io/ssl-redirect: "true"
   hosts:
     - host: pvc.example.com
       paths:
@@ -90,14 +90,14 @@ postgresql:
     tag: 16-alpine
     pullPolicy: IfNotPresent
   auth:
-    username: 'postgres'
+    username: "postgres"
     # password and database should be provided at deploy time
-    password: ''
-    database: 'pvc'
+    password: ""
+    database: "pvc"
   persistence:
     enabled: true
     size: 1Gi
-    storageClass: ''
+    storageClass: ""
   resources:
     limits:
       cpu: 500m
@@ -125,11 +125,11 @@ redis:
   auth:
     enabled: true
     # password should be provided at deploy time
-    password: ''
+    password: ""
   persistence:
     enabled: true
     size: 1Gi
-    storageClass: ''
+    storageClass: ""
   resources:
     limits:
       cpu: 250m
@@ -150,7 +150,7 @@ redis:
 # ---------------------------------------------------------------------------
 env:
   NODE_ENV: production
-  PORT: '3000'
+  PORT: "3000"
   LOG_LEVEL: info
 
 # ---------------------------------------------------------------------------

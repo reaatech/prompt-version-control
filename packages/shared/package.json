@@ -22,22 +22,26 @@
   "type": "module",
   "sideEffects": false,
   "engines": {
-    "node": ">=22"
+    "node": ">=22.18.0",
+    "pnpm": ">=12.30.1"
   },
-  "main": "./dist/index.js",
+  "main": "./dist/index.cjs",
   "types": "./dist/index.d.ts",
   "exports": {
     ".": {
       "types": "./dist/index.d.ts",
-      "import": "./dist/index.js"
+      "import": "./dist/index.js",
+      "require": "./dist/index.cjs"
     },
     "./types": {
       "types": "./dist/types/index.d.ts",
-      "import": "./dist/types/index.js"
+      "import": "./dist/types/index.js",
+      "require": "./dist/types/index.cjs"
     },
     "./schemas": {
       "types": "./dist/schemas/index.d.ts",
-      "import": "./dist/schemas/index.js"
+      "import": "./dist/schemas/index.js",
+      "require": "./dist/schemas/index.cjs"
     }
   },
   "files": [
@@ -48,21 +52,23 @@
     "access": "public"
   },
   "scripts": {
-    "build": "tsc",
+    "build": "tsup src/index.ts src/types/index.ts src/schemas/index.ts --format cjs,esm --dts --clean",
     "dev": "tsc --watch",
     "test": "vitest run",
     "test:coverage": "vitest run --coverage",
     "clean": "rm -rf dist coverage .turbo *.tsbuildinfo"
   },
   "dependencies": {
-    "handlebars": "^4.7.8"
+    "handlebars": "^4.7.10"
   },
   "peerDependencies": {
     "zod": "^3.23.0"
   },
   "devDependencies": {
-    "typescript": "^5.8.3",
-    "vitest": "^3.2.6",
-    "zod": "^3.23.0"
-  }
+    "typescript": "npm:@typescript/typescript6@6.0.2",
+    "vitest": "^5.1.2",
+    "zod": "^4.6.7",
+    "tsup": "^9.0.0"
+  },
+  "module": "./dist/index.js"
 }

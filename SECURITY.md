@@ -9,7 +9,7 @@ please report it privately so we can fix it before it's disclosed publicly.
 
 Instead:
 
-- Email: `security@reaa.tech`
+- Email: `rick@reaatech.com`
 - Or use GitHub's [private vulnerability reporting](https://github.com/reaatech/prompt-version-control/security/advisories/new)
 
 Please include:

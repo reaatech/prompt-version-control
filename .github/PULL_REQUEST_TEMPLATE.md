@@ -1,15 +1,27 @@
-## Summary
+## Description
 
-<!-- What does this change and why? -->
+Brief description of changes.
 
-## Test plan
+## Type of Change
 
-- [ ] `pnpm typecheck`
-- [ ] `pnpm lint`
-- [ ] `pnpm test`
-- [ ] Manual verification:
+- [ ] Bug fix
+- [ ] New feature
+- [ ] Breaking change
+- [ ] Security fix
+- [ ] Dependency / toolchain update
+- [ ] CI / release
+- [ ] Documentation update
 
-## Notes for reviewers
+## Testing
 
-<!-- Anything reviewers should pay extra attention to (security-sensitive paths,
-breaking changes, migrations, etc.) -->
+- [ ] Tests added/updated
+- [ ] All tests pass (`pnpm test`)
+- [ ] Coverage meets requirements (`pnpm test:coverage`)
+
+## Checklist
+
+- [ ] Code follows project style guidelines (`pnpm lint`, `pnpm format:check`)
+- [ ] TypeScript compiles without errors (`pnpm typecheck`)
+- [ ] Changeset added for every published package this changes (`pnpm changeset`)
+- [ ] Self-review completed
+- [ ] Documentation updated

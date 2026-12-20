@@ -69,10 +69,10 @@ Once configured, restart your client. The `prompt.get` tool will be available to
 
 ### Environment Variables
 
-| Variable | Required | Default | Description |
-|----------|----------|---------|-------------|
-| `PVC_API_URL` | No | `http://localhost:3000` | URL of the Prompt Version Control API server |
-| `PVC_API_KEY` | Yes | — | API key for authentication |
+| Variable      | Required | Default                 | Description                                  |
+| ------------- | -------- | ----------------------- | -------------------------------------------- |
+| `PVC_API_URL` | No       | `http://localhost:3000` | URL of the Prompt Version Control API server |
+| `PVC_API_KEY` | Yes      | —                       | API key for authentication                   |
 
 ### Tools
 
@@ -82,10 +82,10 @@ Fetches the production-tagged version of a prompt from the API server and render
 
 **Arguments:**
 
-| Name | Type | Required | Description |
-|------|------|----------|-------------|
-| `promptId` | `string` | Yes | Prompt ID or name |
-| `variables` | `Record<string, string>` | No | Template variables to substitute |
+| Name        | Type                     | Required | Description                      |
+| ----------- | ------------------------ | -------- | -------------------------------- |
+| `promptId`  | `string`                 | Yes      | Prompt ID or name                |
+| `variables` | `Record<string, string>` | No       | Template variables to substitute |
 
 **Returns:**
 
@@ -102,14 +102,14 @@ Fetches the production-tagged version of a prompt from the API server and render
 
 **Return Fields:**
 
-| Field | Type | Description |
-|-------|------|-------------|
-| `version` | `number` | The production version number |
-| `content` | `string` | The raw template with `{{handlebars}}` placeholders |
-| `rendered` | `string` | The template with all provided variables substituted |
-| `variablesUsed` | `string[]` | All variables referenced in the template |
-| `missingVariables` | `string[]` | Variables referenced but not provided — agents can re-invoke with these |
-| `metadata` | `Record<string, unknown> \| null` | User-defined metadata from the prompt |
+| Field              | Type                              | Description                                                             |
+| ------------------ | --------------------------------- | ----------------------------------------------------------------------- |
+| `version`          | `number`                          | The production version number                                           |
+| `content`          | `string`                          | The raw template with `{{handlebars}}` placeholders                     |
+| `rendered`         | `string`                          | The template with all provided variables substituted                    |
+| `variablesUsed`    | `string[]`                        | All variables referenced in the template                                |
+| `missingVariables` | `string[]`                        | Variables referenced but not provided — agents can re-invoke with these |
+| `metadata`         | `Record<string, unknown> \| null` | User-defined metadata from the prompt                                   |
 
 ### MCP Server Capabilities
 
@@ -133,17 +133,17 @@ The `missingVariables` field enables agents to detect incomplete invocations and
 
 ```typescript
 // Agent calls prompt.get with partial variables
-const result1 = await mcp.callTool("prompt.get", {
-  promptId: "customer-support",
-  variables: { role: "support agent" }
+const result1 = await mcp.callTool('prompt.get', {
+  promptId: 'customer-support',
+  variables: { role: 'support agent' },
 });
 
 // result1.missingVariables === ["query"]
 // Agent asks the user for the missing value, then retries:
 
-const result2 = await mcp.callTool("prompt.get", {
-  promptId: "customer-support",
-  variables: { role: "support agent", query: "I can't log in" }
+const result2 = await mcp.callTool('prompt.get', {
+  promptId: 'customer-support',
+  variables: { role: 'support agent', query: "I can't log in" },
 });
 
 // result2.missingVariables === []
@@ -159,9 +159,9 @@ Use `prompt.get` to pull managed system prompts at runtime, centralizing prompt 
 // const systemPrompt = "You are a helpful assistant..."
 
 // Pull the managed production prompt:
-const { rendered } = await mcp.callTool("prompt.get", {
-  promptId: "my-assistant-system-prompt",
-  variables: { user_name: "Alice" }
+const { rendered } = await mcp.callTool('prompt.get', {
+  promptId: 'my-assistant-system-prompt',
+  variables: { user_name: 'Alice' },
 });
 
 // Use `rendered` as the system prompt for the LLM call

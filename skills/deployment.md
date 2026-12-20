@@ -109,7 +109,7 @@ CMD ["node", "packages/server/dist/index.js"]
 
 ```yaml
 # deployments/docker/docker-compose.yml
-version: '3.8'
+version: "3.8"
 
 services:
   pvc-server:
@@ -117,7 +117,7 @@ services:
       context: ../..
       dockerfile: deployments/docker/Dockerfile
     ports:
-      - '3000:3000'
+      - "3000:3000"
     environment:
       NODE_ENV: development
       DATABASE_URL: postgresql://postgres:password@db:5432/pvc
@@ -131,7 +131,7 @@ services:
     volumes:
       - ../../packages/server/src:/app/packages/server/src
       - ../../packages/shared/src:/app/packages/shared/src
-    command: ['node', '--watch', 'packages/server/src/index.ts']
+    command: ["node", "--watch", "packages/server/src/index.ts"]
 
   # Optional: Background worker for async tasks (webhook delivery, cache warming)
   # pvc-worker:
@@ -156,7 +156,7 @@ services:
     volumes:
       - postgres_data:/var/lib/postgresql/data
     healthcheck:
-      test: ['CMD-SHELL', 'pg_isready -U postgres']
+      test: ["CMD-SHELL", "pg_isready -U postgres"]
       interval: 5s
       timeout: 5s
       retries: 5
@@ -170,7 +170,7 @@ services:
   adminer:
     image: adminer:latest
     ports:
-      - '8080:8080'
+      - "8080:8080"
     environment:
       ADMINER_DEFAULT_SERVER: db
 
@@ -192,7 +192,7 @@ metadata:
   namespace: prompt-version-control
   labels:
     app: pvc-server
-    version: '1.0.0'
+    version: "1.0.0"
 spec:
   replicas: 3
   strategy:
@@ -207,11 +207,11 @@ spec:
     metadata:
       labels:
         app: pvc-server
-        version: '1.0.0'
+        version: "1.0.0"
       annotations:
-        prometheus.io/scrape: 'true'
-        prometheus.io/port: '3000'
-        prometheus.io/path: '/metrics'
+        prometheus.io/scrape: "true"
+        prometheus.io/port: "3000"
+        prometheus.io/path: "/metrics"
     spec:
       serviceAccountName: pvc-server
       securityContext:
@@ -221,7 +221,7 @@ spec:
         # Run database migrations
         - name: migrations
           image: pvc-server:1.0.0
-          command: ['npx', 'prisma', 'migrate', 'deploy']
+          command: ["npx", "prisma", "migrate", "deploy"]
           env:
             - name: DATABASE_URL
               valueFrom:
@@ -238,7 +238,7 @@ spec:
               protocol: TCP
           env:
             - name: NODE_ENV
-              value: 'production'
+              value: "production"
             - name: DATABASE_URL
               valueFrom:
                 secretKeyRef:
@@ -283,7 +283,7 @@ spec:
           securityContext:
             allowPrivilegeEscalation: false
             capabilities:
-              drop: ['ALL']
+              drop: ["ALL"]
 ```
 
 ### Horizontal Pod Autoscaler
@@ -321,7 +321,7 @@ spec:
           name: http_requests_per_second
         target:
           type: AverageValue
-          averageValue: '100'
+          averageValue: "100"
   behavior:
     scaleDown:
       stabilizationWindowSeconds: 300
@@ -347,10 +347,10 @@ metadata:
   name: pvc-ingress
   namespace: prompt-version-control
   annotations:
-    nginx.ingress.kubernetes.io/rate-limit: '100'
-    nginx.ingress.kubernetes.io/rate-limit-window: '1m'
-    nginx.ingress.kubernetes.io/ssl-redirect: 'true'
-    cert-manager.io/cluster-issuer: 'letsencrypt-prod'
+    nginx.ingress.kubernetes.io/rate-limit: "100"
+    nginx.ingress.kubernetes.io/rate-limit-window: "1m"
+    nginx.ingress.kubernetes.io/ssl-redirect: "true"
+    cert-manager.io/cluster-issuer: "letsencrypt-prod"
     nginx.ingress.kubernetes.io/configuration-snippet: |
       add_header X-Content-Type-Options "nosniff" always;
       add_header X-Frame-Options "DENY" always;
@@ -422,7 +422,7 @@ name: pvc
 description: Prompt Version Control - Git-like versioning for AI prompts
 type: application
 version: 1.0.0
-appVersion: '1.0.0'
+appVersion: "1.0.0"
 keywords:
   - ai
   - prompts
@@ -454,7 +454,7 @@ replicaCount: 3
 image:
   repository: ghcr.io/reaatech/prompt-version-control
   pullPolicy: IfNotPresent
-  tag: 'latest'
+  tag: "latest"
 
 serviceAccount:
   create: true
@@ -469,7 +469,7 @@ podSecurityContext:
 securityContext:
   allowPrivilegeEscalation: false
   capabilities:
-    drop: ['ALL']
+    drop: ["ALL"]
 
 service:
   type: ClusterIP
@@ -546,7 +546,7 @@ name: Deploy
 on:
   push:
     tags:
-      - 'v*.*.*'
+      - "v*.*.*"
 
 env:
   REGISTRY: ghcr.io
@@ -668,7 +668,7 @@ jobs:
 replicaCount: 1
 
 image:
-  tag: 'dev'
+  tag: "dev"
 
 resources:
   limits:
@@ -696,7 +696,7 @@ config:
 replicaCount: 2
 
 image:
-  tag: 'staging'
+  tag: "staging"
 
 resources:
   limits:
@@ -728,7 +728,7 @@ config:
 replicaCount: 3
 
 image:
-  tag: '1.0.0'
+  tag: "1.0.0"
 
 resources:
   limits:

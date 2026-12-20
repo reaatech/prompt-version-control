@@ -601,13 +601,14 @@ interface WebhookSubscription {
 ```
 
 **Event Types:**
-| Event | Description | Payload |
-|-------|-------------|---------|
-| `version.created` | New version saved | `{ promptId, versionId, number }` |
-| `tag.moved` | Tag moved to new version | `{ promptId, tag, fromVersionId, toVersionId }` |
-| `eval.completed` | Eval harness finished | `{ versionId, harnessId, status, score }` |
-| `promotion.approved` | Staging → production allowed | `{ promptId, versionId, approvedBy }` |
-| `promotion.rejected` | Promotion blocked by eval gate | `{ promptId, versionId, reason }` |
+
+| Event                | Description                    | Payload                                         |
+| -------------------- | ------------------------------ | ----------------------------------------------- |
+| `version.created`    | New version saved              | `{ promptId, versionId, number }`               |
+| `tag.moved`          | Tag moved to new version       | `{ promptId, tag, fromVersionId, toVersionId }` |
+| `eval.completed`     | Eval harness finished          | `{ versionId, harnessId, status, score }`       |
+| `promotion.approved` | Staging → production allowed   | `{ promptId, versionId, approvedBy }`           |
+| `promotion.rejected` | Promotion blocked by eval gate | `{ promptId, versionId, reason }`               |
 
 **Delivery Guarantees:** At-least-once with idempotency keys. Failed deliveries are retried with exponential backoff (up to 24h).
 
@@ -910,7 +911,7 @@ services:
   pvc-server:
     image: prompt-version-control:latest
     ports:
-      - '3000:3000'
+      - "3000:3000"
     environment:
       DATABASE_URL: postgresql://postgres:password@db:5432/pvc
       REDIS_URL: redis://redis:6379
@@ -963,11 +964,11 @@ spec:
                   key: redis-url
           resources:
             requests:
-              memory: '256Mi'
-              cpu: '250m'
+              memory: "256Mi"
+              cpu: "250m"
             limits:
-              memory: '512Mi'
-              cpu: '500m'
+              memory: "512Mi"
+              cpu: "500m"
           livenessProbe:
             httpGet:
               path: /health
@@ -1002,8 +1003,8 @@ kind: Ingress
 metadata:
   name: pvc-ingress
   annotations:
-    nginx.ingress.kubernetes.io/rate-limit: '100'
-    nginx.ingress.kubernetes.io/rate-limit-window: '1m'
+    nginx.ingress.kubernetes.io/rate-limit: "100"
+    nginx.ingress.kubernetes.io/rate-limit-window: "1m"
 spec:
   rules:
     - host: pvc.example.com

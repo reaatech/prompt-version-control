@@ -54,10 +54,10 @@ pvc tag set -p customer-support -v 2 -t production
 
 Initialize the CLI configuration. Writes `~/.pvcrc` with restricted file permissions (mode 0600).
 
-| Option | Description |
-|--------|-------------|
+| Option      | Description                                       |
+| ----------- | ------------------------------------------------- |
 | `--api-url` | API server URL (default: `http://localhost:3000`) |
-| `--api-key` | API key for authentication (required) |
+| `--api-key` | API key for authentication (required)             |
 
 ### `pvc prompt list`
 
@@ -77,11 +77,11 @@ $ pvc prompt list
 
 Create a new prompt.
 
-| Option | Short | Description |
-|--------|-------|-------------|
-| `--name` | `-n` | Prompt name (required) |
-| `--template` | `-t` | Prompt template with `{{handlebars}}` variables (required) |
-| `--description` | `-d` | Optional description |
+| Option          | Short | Description                                                |
+| --------------- | ----- | ---------------------------------------------------------- |
+| `--name`        | `-n`  | Prompt name (required)                                     |
+| `--template`    | `-t`  | Prompt template with `{{handlebars}}` variables (required) |
+| `--description` | `-d`  | Optional description                                       |
 
 ### `pvc prompt get <ref>`
 
@@ -99,21 +99,21 @@ Created:   2026-04-15T10:30:00.000Z
 
 Create a new version for a prompt. The version number is auto-incremented.
 
-| Option | Short | Description |
-|--------|-------|-------------|
-| `--prompt` | `-p` | Prompt ID or name (required) |
-| `--content` | `-c` | Version content (required) |
-| `--template` | `-t` | Template string (defaults to `--content` if omitted) |
+| Option       | Short | Description                                          |
+| ------------ | ----- | ---------------------------------------------------- |
+| `--prompt`   | `-p`  | Prompt ID or name (required)                         |
+| `--content`  | `-c`  | Version content (required)                           |
+| `--template` | `-t`  | Template string (defaults to `--content` if omitted) |
 
 ### `pvc tag set`
 
 Move a tag to a specific version. Accepts the version as either a number (e.g., `2`) or a full version ID.
 
-| Option | Short | Description |
-|--------|-------|-------------|
-| `--prompt` | `-p` | Prompt ID or name (required) |
-| `--version` | `-v` | Version number or ID (required) |
-| `--tag` | `-t` | Tag name: `draft`, `staging`, or `production` (required) |
+| Option      | Short | Description                                              |
+| ----------- | ----- | -------------------------------------------------------- |
+| `--prompt`  | `-p`  | Prompt ID or name (required)                             |
+| `--version` | `-v`  | Version number or ID (required)                          |
+| `--tag`     | `-t`  | Tag name: `draft`, `staging`, or `production` (required) |
 
 ## Configuration
 
