@@ -24,29 +24,13 @@
   ],
   "type": "module",
   "engines": {
-    "node": ">=22.0.0",
-    "pnpm": ">=10.0.0"
+    "node": ">=22.18.0",
+    "pnpm": ">=12.30.1"
   },
-  "packageManager": "pnpm@10.22.0",
-  "pnpm": {
-    "onlyBuiltDependencies": [
-      "@biomejs/biome",
-      "@prisma/client",
-      "@prisma/engines",
-      "esbuild",
-      "prisma"
-    ],
-    "overrides": {
-      "fast-uri": "3.1.2",
-      "hono": "4.12.21",
-      "express-rate-limit": "8.5.2",
-      "brace-expansion@5": "5.0.6",
-      "qs": "6.15.2"
-    }
-  },
+  "packageManager": "pnpm@12.30.1",
   "scripts": {
     "build": "turbo run build",
-    "clean": "turbo run clean && rm -rf .turbo node_modules/.cache",
+    "clean": "turbo run clean && rm -rf node_modules",
     "dev": "turbo run dev --parallel",
     "test": "turbo run test",
     "test:coverage": "turbo run test:coverage",
@@ -62,16 +46,18 @@
     "changeset": "changeset",
     "version-packages": "changeset version",
     "release": "turbo run build && changeset publish",
-    "pack:dry": "pnpm -r --filter=\"./packages/*\" exec npm pack --dry-run"
+    "pack:dry": "pnpm -r --filter=\"./packages/*\" exec npm pack --dry-run",
+    "version-packages:ci": "changeset version && pnpm format",
+    "smoke:packed": "node scripts/smoke-packed.mjs"
   },
   "devDependencies": {
-    "@biomejs/biome": "^2.4.15",
-    "@changesets/changelog-github": "^0.7.0",
-    "@changesets/cli": "^2.28.1",
-    "@types/node": "^25.9.1",
-    "@vitest/coverage-v8": "3.2.6",
-    "turbo": "^2.9.15",
-    "typescript": "^5.8.3",
-    "vitest": "^3.2.6"
+    "@biomejs/biome": "^2.6.11",
+    "@changesets/changelog-github": "^2.0.1",
+    "@changesets/cli": "^3.2.0",
+    "@types/node": "^26.6.12",
+    "@vitest/coverage-v8": "5.1.2",
+    "turbo": "^2.11.17",
+    "typescript": "^7.1.2",
+    "vitest": "^5.1.2"
   }
 }

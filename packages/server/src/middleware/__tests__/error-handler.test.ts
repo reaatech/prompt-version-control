@@ -20,27 +20,31 @@ describe('errorHandler', () => {
   });
 
   it('should return 400 with validation details for ZodError', async () => {
-    app.get('/zod', () => {
-      throw new ZodError([
+    app.get('/zod', (c) => {
+      const error = new ZodError([
         {
           code: 'invalid_type' as const,
           path: ['name'],
           message: 'Required',
           expected: 'string',
-          received: 'undefined',
+          input: undefined,
         },
         {
-          code: 'invalid_string' as const,
+          code: 'invalid_format' as const,
           path: ['email'],
           message: 'Invalid email',
-          validation: 'email',
+          format: 'email',
+          input: 'not-an-email',
         },
       ]);
+      return errorHandler(error, c);
     });
 
     const res = await app.request('/zod');
     expect(res.status).toBe(400);
-    const body = (await res.json()) as any;
+    const body = (await res.json()) as {
+      error: { code: string; details: { fields: Record<string, string[]> } };
+    };
     expect(body.error.code).toBe('VALIDATION_ERROR');
     expect(body.error.details.fields).toEqual({
       name: ['Required'],
@@ -55,7 +59,7 @@ describe('errorHandler', () => {
 
     const res = await app.request('/notfound');
     expect(res.status).toBe(404);
-    const body = (await res.json()) as any;
+    const body = (await res.json()) as { error: { code: string; message: string } };
     expect(body.error.code).toBe('NOT_FOUND');
     expect(body.error.message).toContain('Prompt with id 123 not found');
   });
@@ -67,7 +71,7 @@ describe('errorHandler', () => {
 
     const res = await app.request('/unknown');
     expect(res.status).toBe(500);
-    const body = (await res.json()) as any;
+    const body = (await res.json()) as { error: { code: string; message: string } };
     expect(body.error.code).toBe('INTERNAL_ERROR');
     expect(body.error.message).toBe('Internal server error');
   });

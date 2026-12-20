@@ -1,4 +1,5 @@
 import type { Server } from 'node:http';
+import { pathToFileURL } from 'node:url';
 import { serve } from '@hono/node-server';
 import { Hono } from 'hono';
 import { compress } from 'hono/compress';
@@ -13,12 +14,18 @@ import { renderRoutes } from './api/routes/render.js';
 import { webhookRoutes } from './api/routes/webhooks.js';
 import { errorHandler } from './middleware/error-handler.js';
 import { metricsMiddleware } from './middleware/metrics.js';
+import { assertSecureRuntime, networkGuard, resolveHost } from './middleware/network.js';
 import { rateLimit } from './middleware/rate-limit.js';
 import { requestIdMiddleware } from './middleware/request-id.js';
 import { getMetrics } from './services/prometheus.service.js';
 import { logger } from './utils/logger.js';
 
 const app = new Hono();
+const host = resolveHost(process.env);
+const allowedHosts = (process.env.PVC_ALLOWED_HOSTS ?? '')
+  .split(',')
+  .map((value) => value.trim())
+  .filter(Boolean);
 
 // Build a strict CORS origin allow-list. Defaults to "no cross-origin" — set
 // CORS_ALLOWED_ORIGINS to a comma-separated list (or "*" to allow any).
@@ -34,6 +41,7 @@ const corsOrigin: string[] | string | ((origin: string) => string | null | undef
 })();
 
 app.use(requestIdMiddleware);
+app.use('*', networkGuard({ host, allowedHosts }));
 app.use(compress());
 app.use(cors({ origin: corsOrigin }));
 app.use(rateLimit({ windowMs: 60_000, max: 100 }));
@@ -72,28 +80,27 @@ if (!process.env.PUBLIC_API_URL && process.env.NODE_ENV !== 'development') {
   logger.warn('PUBLIC_API_URL is not set — eval harness callbacks will use localhost');
 }
 
-if (!process.env.API_KEY_PEPPER && process.env.NODE_ENV !== 'development') {
-  logger.warn('API_KEY_PEPPER is not set — API keys will be hashed with unsalted SHA-256');
-}
-
 const port = Number(process.env.PORT) || 3000;
 
-logger.info(`Server starting on port ${port}`);
+if (import.meta.url === pathToFileURL(process.argv[1] ?? '').href) {
+  assertSecureRuntime(process.env, host);
+  logger.info({ host, port }, 'Server starting');
+  const server = serve({
+    fetch: app.fetch,
+    hostname: host,
+    port,
+  }) as Server;
 
-const server = serve({
-  fetch: app.fetch,
-  port,
-}) as Server;
+  const shutdown = (signal: string) => {
+    logger.info({ signal }, 'shutting down gracefully');
+    server.close(() => {
+      logger.info('server closed');
+      process.exit(0);
+    });
+  };
 
-const shutdown = (signal: string) => {
-  logger.info({ signal }, 'shutting down gracefully');
-  server.close(() => {
-    logger.info('server closed');
-    process.exit(0);
-  });
-};
-
-process.on('SIGTERM', () => shutdown('SIGTERM'));
-process.on('SIGINT', () => shutdown('SIGINT'));
+  process.on('SIGTERM', () => shutdown('SIGTERM'));
+  process.on('SIGINT', () => shutdown('SIGINT'));
+}
 
 export { app };

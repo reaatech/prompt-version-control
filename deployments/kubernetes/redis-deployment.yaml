@@ -30,9 +30,9 @@ spec:
           command:
             - redis-server
             - --requirepass
-            - '$(REDIS_PASSWORD)'
+            - "$(REDIS_PASSWORD)"
             - --appendonly
-            - 'yes'
+            - "yes"
             - --dir
             - /data
           env:
@@ -46,7 +46,7 @@ spec:
               command:
                 - redis-cli
                 - -a
-                - '$(REDIS_PASSWORD)'
+                - "$(REDIS_PASSWORD)"
                 - ping
             initialDelaySeconds: 10
             periodSeconds: 10
@@ -57,7 +57,7 @@ spec:
               command:
                 - redis-cli
                 - -a
-                - '$(REDIS_PASSWORD)'
+                - "$(REDIS_PASSWORD)"
                 - ping
             initialDelaySeconds: 5
             periodSeconds: 10
@@ -65,11 +65,11 @@ spec:
             failureThreshold: 3
           resources:
             requests:
-              memory: '128Mi'
-              cpu: '100m'
+              memory: "128Mi"
+              cpu: "100m"
             limits:
-              memory: '256Mi'
-              cpu: '250m'
+              memory: "256Mi"
+              cpu: "250m"
           volumeMounts:
             - name: redis-data
               mountPath: /data

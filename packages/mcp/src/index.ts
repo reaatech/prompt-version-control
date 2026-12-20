@@ -1,4 +1,5 @@
 #!/usr/bin/env node
+import { createRequire } from 'node:module';
 import { Server } from '@modelcontextprotocol/sdk/server/index.js';
 import { StdioServerTransport } from '@modelcontextprotocol/sdk/server/stdio.js';
 import { CallToolRequestSchema, ListToolsRequestSchema } from '@modelcontextprotocol/sdk/types.js';
@@ -8,7 +9,7 @@ import { z } from 'zod';
 
 const PromptGetArgsSchema = z.object({
   promptId: z.string().min(1),
-  variables: z.record(z.string()).optional(),
+  variables: z.record(z.string(), z.string()).optional(),
 });
 
 const API_URL = process.env.PVC_API_URL || 'http://localhost:3000';
@@ -16,10 +17,12 @@ const API_KEY = process.env.PVC_API_KEY || '';
 
 const client = new PVCClient({ apiKey: API_KEY, baseUrl: API_URL });
 
+const require = createRequire(import.meta.url);
+const { version } = require('../package.json') as { version: string };
 const server = new Server(
   {
     name: 'prompt-version-control',
-    version: '0.1.0',
+    version,
   },
   {
     capabilities: {

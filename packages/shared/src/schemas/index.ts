@@ -29,14 +29,14 @@ export const CreateProjectSchema = z.object({
     .min(1)
     .max(100)
     .regex(/^[a-z0-9-]+$/),
-  settings: z.record(z.unknown()).optional(),
+  settings: z.record(z.string(), z.unknown()).optional(),
 });
 
 export const ProjectSchema = z.object({
   id: z.string(),
   name: z.string(),
   slug: z.string(),
-  settings: z.record(z.unknown()).nullable(),
+  settings: z.record(z.string(), z.unknown()).nullable(),
   createdAt: z.date(),
   updatedAt: z.date(),
 });
@@ -53,8 +53,8 @@ export const CreatePromptSchema = z.object({
     .regex(/^[a-z0-9-]+$/, 'Name must be lowercase alphanumeric with hyphens'),
   description: z.string().max(500).optional(),
   template: z.string().min(1).max(100_000),
-  variables: z.record(z.unknown()).optional(),
-  metadata: z.record(z.unknown()).optional(),
+  variables: z.record(z.string(), z.unknown()).optional(),
+  metadata: z.record(z.string(), z.unknown()).optional(),
 });
 
 export const UpdatePromptSchema = CreatePromptSchema.partial().omit({ name: true });
@@ -65,8 +65,8 @@ export const PromptSchema = z.object({
   name: z.string(),
   description: z.string().nullable(),
   template: z.string(),
-  variables: z.record(z.unknown()),
-  metadata: z.record(z.unknown()).nullable(),
+  variables: z.record(z.string(), z.unknown()),
+  metadata: z.record(z.string(), z.unknown()).nullable(),
   archived: z.boolean(),
   createdAt: z.date(),
   updatedAt: z.date(),
@@ -80,7 +80,7 @@ export type Prompt = z.infer<typeof PromptSchema>;
 export const CreateVersionSchema = z.object({
   content: z.string().min(1).max(100_000),
   template: z.string().min(1).max(100_000),
-  variables: z.record(z.unknown()).optional(),
+  variables: z.record(z.string(), z.unknown()).optional(),
   metadata: z
     .object({
       author: z.string().optional(),
@@ -96,9 +96,9 @@ export const VersionSchema = z.object({
   number: z.number().int().positive(),
   content: z.string(),
   template: z.string(),
-  variables: z.record(z.unknown()),
+  variables: z.record(z.string(), z.unknown()),
   checksum: z.string().length(64),
-  metadata: z.record(z.unknown()).nullable(),
+  metadata: z.record(z.string(), z.unknown()).nullable(),
   createdAt: z.date(),
 });
 
@@ -159,7 +159,7 @@ export const EvaluationSchema = z.object({
   harnessId: z.string(),
   status: EvalStatusSchema,
   score: z.number().nullable(),
-  metrics: z.record(z.unknown()).nullable(),
+  metrics: z.record(z.string(), z.unknown()).nullable(),
   startedAt: z.date().nullable(),
   completedAt: z.date().nullable(),
   createdAt: z.date(),
@@ -178,7 +178,7 @@ export const IngestMetricSchema = z.object({
   value: z.number(),
   unit: z.string(),
   timestamp: z.coerce.date().optional(),
-  dimensions: z.record(z.unknown()).optional(),
+  dimensions: z.record(z.string(), z.unknown()).optional(),
 });
 
 export const MetricSchema = z.object({
@@ -189,7 +189,7 @@ export const MetricSchema = z.object({
   value: z.number(),
   unit: z.string(),
   timestamp: z.date(),
-  dimensions: z.record(z.unknown()).nullable(),
+  dimensions: z.record(z.string(), z.unknown()).nullable(),
 });
 
 export type MetricType = z.infer<typeof MetricTypeSchema>;
@@ -199,7 +199,7 @@ export type Metric = z.infer<typeof MetricSchema>;
 // API Key schemas
 export const CreateApiKeySchema = z.object({
   name: z.string().min(1).max(100),
-  permissions: z.record(z.boolean()).optional(),
+  permissions: z.record(z.string(), z.boolean()).optional(),
   expiresAt: z.coerce.date().optional(),
 });
 
@@ -208,7 +208,7 @@ export const ApiKeySchema = z.object({
   projectId: z.string(),
   name: z.string(),
   prefix: z.string(),
-  permissions: z.record(z.boolean()),
+  permissions: z.record(z.string(), z.boolean()),
   lastUsedAt: z.date().nullable(),
   expiresAt: z.date().nullable(),
   createdAt: z.date(),

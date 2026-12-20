@@ -550,6 +550,7 @@ Output:
 ### 2. Performance Considerations
 
 - **Add indexes concurrently** (PostgreSQL):
+
   ```sql
   CREATE INDEX CONCURRENTLY idx_name ON table(column);
   ```

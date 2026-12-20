@@ -2,7 +2,7 @@ apiVersion: v2
 name: pvc
 description: A Helm chart for the Prompt Version Control stack
 version: 0.1.0
-appVersion: 'latest'
+appVersion: "latest"
 keywords:
   - prompt-version-control
   - pvc

@@ -173,6 +173,7 @@ async function checkDatabaseHealth() {
 ## Resolution
 
 1. **Transient failure**: Cancel eval, trigger re-run
+
    ```bash
    pvc eval trigger --prompt <id> --version <version>
    ```

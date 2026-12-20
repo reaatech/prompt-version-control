@@ -64,10 +64,11 @@ Creates a new prompt in the specified project.
 #### Request
 
 **Headers:**
-| Name | Type | Required | Description |
-|------|------|----------|-------------|
-| Authorization | string | Yes | Bearer token |
-| Content-Type | string | Yes | application/json |
+
+| Name          | Type   | Required | Description      |
+| ------------- | ------ | -------- | ---------------- |
+| Authorization | string | Yes      | Bearer token     |
+| Content-Type  | string | Yes      | application/json |
 
 **Body:**
 

@@ -22,25 +22,28 @@
   ],
   "type": "module",
   "engines": {
-    "node": ">=22"
+    "node": ">=22.18.0",
+    "pnpm": ">=12.30.1"
   },
-  "main": "./dist/index.js",
+  "main": "./dist/index.cjs",
   "types": "./dist/index.d.ts",
   "exports": {
     ".": {
       "types": "./dist/index.d.ts",
-      "import": "./dist/index.js"
+      "import": "./dist/index.js",
+      "require": "./dist/index.cjs"
     }
   },
   "files": [
     "dist",
+    "prisma",
     "CHANGELOG.md"
   ],
   "publishConfig": {
     "access": "public"
   },
   "scripts": {
-    "build": "tsc",
+    "build": "tsup src/index.ts --format cjs,esm --dts --clean",
     "dev": "tsx watch src/index.ts",
     "start": "node dist/index.js",
     "test": "vitest run",
@@ -50,25 +53,28 @@
     "db:migrate": "prisma migrate dev",
     "db:migrate:prod": "prisma migrate deploy",
     "db:seed": "tsx prisma/seed.ts",
-    "db:studio": "prisma studio"
+    "db:studio": "prisma studio",
+    "prebuild": "prisma generate"
   },
   "dependencies": {
-    "@hono/node-server": "^2.0.4",
-    "@hono/zod-validator": "^0.8.0",
-    "@prisma/client": "^5.15.0",
+    "@hono/node-server": "^2.1.13",
+    "@hono/zod-validator": "^0.9.1",
+    "@prisma/client": "^5.22.0",
     "@reaatech/prompt-version-control-shared": "workspace:*",
-    "hono": "^4.12.23",
+    "hono": "^4.13.16",
     "ioredis": "^5.11.0",
-    "pino": "^9.0.0",
+    "pino": "^10.4.0",
     "pino-pretty": "^11.0.0",
     "prom-client": "^15.0.0",
-    "zod": "^3.23.0"
+    "zod": "^4.6.7"
   },
   "devDependencies": {
-    "@types/node": "^25.9.1",
-    "prisma": "^5.15.0",
-    "tsx": "^4.22.3",
-    "typescript": "^5.8.3",
-    "vitest": "^3.2.6"
-  }
+    "@types/node": "^26.6.12",
+    "prisma": "^5.22.0",
+    "tsx": "^4.23.16",
+    "typescript": "npm:@typescript/typescript6@6.0.2",
+    "vitest": "^5.1.2",
+    "tsup": "^9.0.0"
+  },
+  "module": "./dist/index.js"
 }

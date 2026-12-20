@@ -29,16 +29,16 @@ spec:
               name: postgres
           env:
             - name: POSTGRES_USER
-              value: 'postgres'
+              value: "postgres"
             - name: POSTGRES_PASSWORD
               valueFrom:
                 secretKeyRef:
                   name: pvc-secret
                   key: REDIS_PASSWORD
             - name: POSTGRES_DB
-              value: 'pvc'
+              value: "pvc"
             - name: PGDATA
-              value: '/var/lib/postgresql/data/pgdata'
+              value: "/var/lib/postgresql/data/pgdata"
           livenessProbe:
             exec:
               command:
@@ -61,11 +61,11 @@ spec:
             failureThreshold: 3
           resources:
             requests:
-              memory: '256Mi'
-              cpu: '250m'
+              memory: "256Mi"
+              cpu: "250m"
             limits:
-              memory: '512Mi'
-              cpu: '500m'
+              memory: "512Mi"
+              cpu: "500m"
           volumeMounts:
             - name: postgres-data
               mountPath: /var/lib/postgresql/data

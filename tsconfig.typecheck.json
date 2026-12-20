@@ -1,7 +1,6 @@
 {
   "extends": "./tsconfig.json",
   "compilerOptions": {
-    "baseUrl": ".",
     "paths": {
       "@reaatech/prompt-version-control-shared": ["./packages/shared/src/index.ts"],
       "@reaatech/prompt-version-control": ["./packages/sdk/src/index.ts"],

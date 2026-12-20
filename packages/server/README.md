@@ -59,8 +59,8 @@ pnpm --filter @reaatech/prompt-version-control-server dev
 ### Programmatic
 
 ```typescript
-import { app } from "@reaatech/prompt-version-control-server";
-import { serve } from "@hono/node-server";
+import { app } from '@reaatech/prompt-version-control-server';
+import { serve } from '@hono/node-server';
 
 serve({ fetch: app.fetch, port: 3000 }, (info) => {
   console.log(`Server running on http://localhost:${info.port}`);
@@ -71,124 +71,124 @@ serve({ fetch: app.fetch, port: 3000 }, (info) => {
 
 ### Infrastructure Endpoints
 
-| Method | Path | Description |
-|--------|------|-------------|
-| `GET` | `/health` | Health check — returns `{ status: "ok", timestamp }` |
-| `GET` | `/ready` | Readiness check — returns `{ status: "ready" }` |
-| `GET` | `/metrics` | Prometheus text-format metrics |
-| `GET` | `/api/v1/docs` | Swagger UI |
-| `GET` | `/api/v1/docs/openapi.yaml` | Raw OpenAPI 3.0 spec |
+| Method | Path                        | Description                                          |
+| ------ | --------------------------- | ---------------------------------------------------- |
+| `GET`  | `/health`                   | Health check — returns `{ status: "ok", timestamp }` |
+| `GET`  | `/ready`                    | Readiness check — returns `{ status: "ready" }`      |
+| `GET`  | `/metrics`                  | Prometheus text-format metrics                       |
+| `GET`  | `/api/v1/docs`              | Swagger UI                                           |
+| `GET`  | `/api/v1/docs/openapi.yaml` | Raw OpenAPI 3.0 spec                                 |
 
 All API routes are prefixed with `/api/v1` and require `Authorization: Bearer <api-key>` unless noted.
 
 ### Prompts
 
-| Method | Path | Description |
-|--------|------|-------------|
-| `GET` | `/api/v1/prompts` | List prompts (paginated: `?limit=20&cursor=...`) |
-| `POST` | `/api/v1/prompts` | Create prompt |
-| `GET` | `/api/v1/prompts/:id` | Get prompt by ID |
-| `PUT` | `/api/v1/prompts/:id` | Update prompt |
-| `DELETE` | `/api/v1/prompts/:id` | Archive prompt |
-| `GET` | `/api/v1/prompts/:id/versions` | List versions for prompt (paginated) |
-| `POST` | `/api/v1/prompts/:id/versions` | Create version (auto-increments `number`) |
-| `GET` | `/api/v1/prompts/:id/versions/:vid` | Get specific version |
-| `GET` | `/api/v1/prompts/:id/production` | Get production-tagged version |
-| `GET` | `/api/v1/prompts/:id/diff` | Diff two versions (`?fromVersion=X&toVersion=Y`) |
+| Method   | Path                                | Description                                      |
+| -------- | ----------------------------------- | ------------------------------------------------ |
+| `GET`    | `/api/v1/prompts`                   | List prompts (paginated: `?limit=20&cursor=...`) |
+| `POST`   | `/api/v1/prompts`                   | Create prompt                                    |
+| `GET`    | `/api/v1/prompts/:id`               | Get prompt by ID                                 |
+| `PUT`    | `/api/v1/prompts/:id`               | Update prompt                                    |
+| `DELETE` | `/api/v1/prompts/:id`               | Archive prompt                                   |
+| `GET`    | `/api/v1/prompts/:id/versions`      | List versions for prompt (paginated)             |
+| `POST`   | `/api/v1/prompts/:id/versions`      | Create version (auto-increments `number`)        |
+| `GET`    | `/api/v1/prompts/:id/versions/:vid` | Get specific version                             |
+| `GET`    | `/api/v1/prompts/:id/production`    | Get production-tagged version                    |
+| `GET`    | `/api/v1/prompts/:id/diff`          | Diff two versions (`?fromVersion=X&toVersion=Y`) |
 
 ### Tags
 
-| Method | Path | Description |
-|--------|------|-------------|
-| `GET` | `/api/v1/prompts/:id/tags` | List tags for prompt |
-| `POST` | `/api/v1/prompts/:id/tags/:name` | Set tag to a version (`{ versionId }` in body) |
-| `GET` | `/api/v1/prompts/:id/tags/:name` | Get tag details |
-| `DELETE` | `/api/v1/prompts/:id/tags/:name` | Remove tag |
+| Method   | Path                             | Description                                    |
+| -------- | -------------------------------- | ---------------------------------------------- |
+| `GET`    | `/api/v1/prompts/:id/tags`       | List tags for prompt                           |
+| `POST`   | `/api/v1/prompts/:id/tags/:name` | Set tag to a version (`{ versionId }` in body) |
+| `GET`    | `/api/v1/prompts/:id/tags/:name` | Get tag details                                |
+| `DELETE` | `/api/v1/prompts/:id/tags/:name` | Remove tag                                     |
 
 Tag names: `draft`, `staging`, `production`. Only one version can hold a given tag at a time.
 
 ### Promotions
 
-| Method | Path | Description |
-|--------|------|-------------|
-| `POST` | `/api/v1/prompts/:id/promote` | Promote staging → production (gated by eval) |
+| Method | Path                                   | Description                                                |
+| ------ | -------------------------------------- | ---------------------------------------------------------- |
+| `POST` | `/api/v1/prompts/:id/promote`          | Promote staging → production (gated by eval)               |
 | `POST` | `/api/v1/prompts/:id/promote/override` | Force-promote a specific version (`{ versionId }` in body) |
-| `POST` | `/api/v1/prompts/:id/rollback` | Rollback production to previous version |
+| `POST` | `/api/v1/prompts/:id/rollback`         | Rollback production to previous version                    |
 
 The `promote` endpoint checks the evaluation gate: if the staging version has failed evaluations, the promotion is blocked.
 
 ### Evaluations
 
-| Method | Path | Description |
-|--------|------|-------------|
-| `POST` | `/api/v1/evaluations/webhook` | Receive eval harness webhook (public, HMAC-authenticated) |
-| `POST` | `/api/v1/evaluations/trigger` | Trigger evaluation (`{ versionId }` in body) |
-| `GET` | `/api/v1/evaluations/versions/:versionId` | List evaluations for a version |
-| `GET` | `/api/v1/evaluations/versions/:versionId/gate` | Get promotion gate status |
+| Method | Path                                           | Description                                               |
+| ------ | ---------------------------------------------- | --------------------------------------------------------- |
+| `POST` | `/api/v1/evaluations/webhook`                  | Receive eval harness webhook (public, HMAC-authenticated) |
+| `POST` | `/api/v1/evaluations/trigger`                  | Trigger evaluation (`{ versionId }` in body)              |
+| `GET`  | `/api/v1/evaluations/versions/:versionId`      | List evaluations for a version                            |
+| `GET`  | `/api/v1/evaluations/versions/:versionId/gate` | Get promotion gate status                                 |
 
 ### Metrics
 
-| Method | Path | Description |
-|--------|------|-------------|
-| `POST` | `/api/v1/metrics/ingest` | Ingest metrics (array of metric objects in body) |
-| `GET` | `/api/v1/metrics/versions/:versionId` | Get metrics for version (`?hours=24` optional) |
-| `GET` | `/api/v1/metrics/prompts/:promptId` | Get metrics for prompt (`?hours=24` optional) |
+| Method | Path                                  | Description                                      |
+| ------ | ------------------------------------- | ------------------------------------------------ |
+| `POST` | `/api/v1/metrics/ingest`              | Ingest metrics (array of metric objects in body) |
+| `GET`  | `/api/v1/metrics/versions/:versionId` | Get metrics for version (`?hours=24` optional)   |
+| `GET`  | `/api/v1/metrics/prompts/:promptId`   | Get metrics for prompt (`?hours=24` optional)    |
 
 Metric types: `cost`, `latency`, `quality`.
 
 ### Deployments
 
-| Method | Path | Description |
-|--------|------|-------------|
-| `POST` | `/api/v1/deployments` | Create deployment with weighted variants |
-| `GET` | `/api/v1/deployments` | List deployments (`?promptId=` filter optional) |
-| `GET` | `/api/v1/deployments/:id/resolve` | Resolve version for session (`?sessionId=`) |
-| `PUT` | `/api/v1/deployments/:id` | Update deployment status (`active`/`paused`/`archived`) |
+| Method | Path                              | Description                                             |
+| ------ | --------------------------------- | ------------------------------------------------------- |
+| `POST` | `/api/v1/deployments`             | Create deployment with weighted variants                |
+| `GET`  | `/api/v1/deployments`             | List deployments (`?promptId=` filter optional)         |
+| `GET`  | `/api/v1/deployments/:id/resolve` | Resolve version for session (`?sessionId=`)             |
+| `PUT`  | `/api/v1/deployments/:id`         | Update deployment status (`active`/`paused`/`archived`) |
 
 ### Render
 
-| Method | Path | Description |
-|--------|------|-------------|
-| `POST` | `/api/v1/prompts/:id/versions/:number/render` | Render specific version with variables |
-| `POST` | `/api/v1/prompts/:id/render` | Render production version with variables |
+| Method | Path                                          | Description                              |
+| ------ | --------------------------------------------- | ---------------------------------------- |
+| `POST` | `/api/v1/prompts/:id/versions/:number/render` | Render specific version with variables   |
+| `POST` | `/api/v1/prompts/:id/render`                  | Render production version with variables |
 
 Both accept `{ variables: Record<string, unknown> }` in the body and return the rendered output with variable usage metadata.
 
 ### Webhooks
 
-| Method | Path | Description |
-|--------|------|-------------|
-| `POST` | `/api/v1/webhooks` | Create webhook subscription |
-| `GET` | `/api/v1/webhooks` | List subscriptions |
-| `DELETE` | `/api/v1/webhooks/:id` | Delete subscription |
-| `POST` | `/api/v1/webhooks/:id/test` | Test delivery |
+| Method   | Path                        | Description                 |
+| -------- | --------------------------- | --------------------------- |
+| `POST`   | `/api/v1/webhooks`          | Create webhook subscription |
+| `GET`    | `/api/v1/webhooks`          | List subscriptions          |
+| `DELETE` | `/api/v1/webhooks/:id`      | Delete subscription         |
+| `POST`   | `/api/v1/webhooks/:id/test` | Test delivery               |
 
 ### Middleware Stack
 
 All API routes pass through:
 
-| Middleware | Description |
-|------------|-------------|
-| `requestIdMiddleware` | Assigns `requestId` to every request context |
-| `compress()` | gzip/deflate response compression |
-| `cors()` | Configurable via `CORS_ALLOWED_ORIGINS` env var |
-| `rateLimit()` | 100 requests per 60-second window per IP |
-| `metricsMiddleware` | Prometheus metrics collection |
-| `auth` | Bearer API key verification via HMAC |
+| Middleware            | Description                                     |
+| --------------------- | ----------------------------------------------- |
+| `requestIdMiddleware` | Assigns `requestId` to every request context    |
+| `compress()`          | gzip/deflate response compression               |
+| `cors()`              | Configurable via `CORS_ALLOWED_ORIGINS` env var |
+| `rateLimit()`         | 100 requests per 60-second window per IP        |
+| `metricsMiddleware`   | Prometheus metrics collection                   |
+| `auth`                | Bearer API key verification via HMAC            |
 
 ### Environment Variables
 
-| Variable | Required | Default | Description |
-|----------|----------|---------|-------------|
-| `DATABASE_URL` | Yes | — | PostgreSQL connection string |
-| `REDIS_URL` | Yes | — | Redis connection string |
-| `NODE_ENV` | No | `development` | Environment (`development` enables pretty logging) |
-| `PORT` | No | `3000` | Server listen port |
-| `LOG_LEVEL` | No | `info` | Pino log level |
-| `JWT_SECRET` | No | — | HMAC pepper for API key hashing |
-| `API_KEY_PEPPER` | No | — | Additional pepper for API key HMAC |
-| `EVAL_WEBHOOK_SECRET` | No | — | HMAC secret for eval webhook verification |
-| `CORS_ALLOWED_ORIGINS` | No | `*` | CORS allowed origins |
+| Variable               | Required | Default       | Description                                        |
+| ---------------------- | -------- | ------------- | -------------------------------------------------- |
+| `DATABASE_URL`         | Yes      | —             | PostgreSQL connection string                       |
+| `REDIS_URL`            | Yes      | —             | Redis connection string                            |
+| `NODE_ENV`             | No       | `development` | Environment (`development` enables pretty logging) |
+| `PORT`                 | No       | `3000`        | Server listen port                                 |
+| `LOG_LEVEL`            | No       | `info`        | Pino log level                                     |
+| `JWT_SECRET`           | No       | —             | HMAC pepper for API key hashing                    |
+| `API_KEY_PEPPER`       | No       | —             | Additional pepper for API key HMAC                 |
+| `EVAL_WEBHOOK_SECRET`  | No       | —             | HMAC secret for eval webhook verification          |
+| `CORS_ALLOWED_ORIGINS` | No       | `*`           | CORS allowed origins                               |
 
 ## Usage Patterns
 

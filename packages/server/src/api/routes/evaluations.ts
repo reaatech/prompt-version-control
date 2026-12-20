@@ -14,7 +14,7 @@ const EvalWebhookSchema = z.object({
   harnessId: z.string().optional(),
   status: EvalStatusSchema,
   score: z.number().optional(),
-  metrics: z.record(z.unknown()).optional(),
+  metrics: z.record(z.string(), z.unknown()).optional(),
 });
 
 router.post('/webhook', async (c) => {

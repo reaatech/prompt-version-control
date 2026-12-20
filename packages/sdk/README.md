@@ -28,22 +28,22 @@ pnpm add @reaatech/prompt-version-control
 ## Quick Start
 
 ```typescript
-import { PromptVersionControlClient } from "@reaatech/prompt-version-control";
+import { PromptVersionControlClient } from '@reaatech/prompt-version-control';
 
 const client = new PromptVersionControlClient({
-  baseUrl: "http://localhost:3000",
-  apiKey: "pvc_your-api-key",
+  baseUrl: 'http://localhost:3000',
+  apiKey: 'pvc_your-api-key',
 });
 
 // Get a prompt by ID
-const prompt = await client.getPrompt("prompt-abc123");
+const prompt = await client.getPrompt('prompt-abc123');
 console.log(prompt.name, prompt.template);
 
 // List all prompts
 const { data } = await client.listPrompts();
 
 // Get the production version of a prompt
-const prod = await client.getProduction("prompt-abc123");
+const prod = await client.getProduction('prompt-abc123');
 console.log(prod.number, prod.content);
 ```
 
@@ -54,11 +54,11 @@ console.log(prod.number, prod.content);
 Also exported as `PVCClient` (shorthand alias).
 
 ```typescript
-import { PromptVersionControlClient } from "@reaatech/prompt-version-control";
+import { PromptVersionControlClient } from '@reaatech/prompt-version-control';
 // or
-import { PVCClient } from "@reaatech/prompt-version-control";
+import { PVCClient } from '@reaatech/prompt-version-control';
 
-const client = new PVCClient({ apiKey: "pvc_...", baseUrl: "..." });
+const client = new PVCClient({ apiKey: 'pvc_...', baseUrl: '...' });
 ```
 
 #### Constructor
@@ -69,23 +69,23 @@ new PromptVersionControlClient(options: PVCClientOptions)
 
 ### `PVCClientOptions`
 
-| Property | Type | Default | Description |
-|----------|------|---------|-------------|
-| `apiKey` | `string` | (required) | API key for Bearer authentication |
-| `baseUrl` | `string` | `"http://localhost:3000"` | API server base URL |
-| `retries` | `number` | `3` | Max retry attempts on 5xx / network errors |
-| `retryDelay` | `number` | `1000` | Base delay in ms for exponential backoff |
-| `timeoutMs` | `number` | `30000` | Per-request timeout in ms |
-| `cache` | `boolean` | `false` | Enable in-memory response caching |
-| `cacheTtl` | `number` | `60000` | Cache TTL in ms |
-| `cacheMaxEntries` | `number` | `1000` | Max entries before FIFO eviction |
+| Property          | Type      | Default                   | Description                                |
+| ----------------- | --------- | ------------------------- | ------------------------------------------ |
+| `apiKey`          | `string`  | (required)                | API key for Bearer authentication          |
+| `baseUrl`         | `string`  | `"http://localhost:3000"` | API server base URL                        |
+| `retries`         | `number`  | `3`                       | Max retry attempts on 5xx / network errors |
+| `retryDelay`      | `number`  | `1000`                    | Base delay in ms for exponential backoff   |
+| `timeoutMs`       | `number`  | `30000`                   | Per-request timeout in ms                  |
+| `cache`           | `boolean` | `false`                   | Enable in-memory response caching          |
+| `cacheTtl`        | `number`  | `60000`                   | Cache TTL in ms                            |
+| `cacheMaxEntries` | `number`  | `1000`                    | Max entries before FIFO eviction           |
 
 ### Instance Methods
 
-| Method | Parameters | Returns | Description |
-|--------|------------|---------|-------------|
-| `getPrompt` | `id: string` | `Promise<{ id, name, template }>` | Retrieve a prompt by ID |
-| `listPrompts` | — | `Promise<{ data: Array<{ id, name }> }>` | List all prompts |
+| Method          | Parameters         | Returns                                                           | Description                                   |
+| --------------- | ------------------ | ----------------------------------------------------------------- | --------------------------------------------- |
+| `getPrompt`     | `id: string`       | `Promise<{ id, name, template }>`                                 | Retrieve a prompt by ID                       |
+| `listPrompts`   | —                  | `Promise<{ data: Array<{ id, name }> }>`                          | List all prompts                              |
 | `getProduction` | `promptId: string` | `Promise<{ id, number, content, template, variables, metadata }>` | Get the production-tagged version of a prompt |
 
 ## Usage Patterns
@@ -94,49 +94,49 @@ new PromptVersionControlClient(options: PVCClientOptions)
 
 ```typescript
 const client = new PromptVersionControlClient({
-  apiKey: "pvc_...",
-  retries: 5,         // up to 5 retries
-  retryDelay: 500,    // 500ms base → 500, 1000, 2000, 4000, 8000ms
+  apiKey: 'pvc_...',
+  retries: 5, // up to 5 retries
+  retryDelay: 500, // 500ms base → 500, 1000, 2000, 4000, 8000ms
 });
 
 // Transient network errors and 5xx are automatically retried
 // 4xx errors are thrown immediately
-const prompt = await client.getPrompt("prompt-id");
+const prompt = await client.getPrompt('prompt-id');
 ```
 
 ### Caching
 
 ```typescript
 const client = new PromptVersionControlClient({
-  apiKey: "pvc_...",
+  apiKey: 'pvc_...',
   cache: true,
-  cacheTtl: 120_000,       // cache entries for 2 minutes
-  cacheMaxEntries: 500,    // evict oldest when > 500 entries
+  cacheTtl: 120_000, // cache entries for 2 minutes
+  cacheMaxEntries: 500, // evict oldest when > 500 entries
 });
 
 // First call hits the API
-const prod1 = await client.getProduction("my-prompt");
+const prod1 = await client.getProduction('my-prompt');
 
 // Subsequent calls within TTL return cached result
-const prod2 = await client.getProduction("my-prompt");
+const prod2 = await client.getProduction('my-prompt');
 ```
 
 ### Custom Timeout
 
 ```typescript
 const client = new PromptVersionControlClient({
-  apiKey: "pvc_...",
-  timeoutMs: 5000,  // fail fast — 5 second timeout
+  apiKey: 'pvc_...',
+  timeoutMs: 5000, // fail fast — 5 second timeout
 });
 ```
 
 ### Using the Alias
 
 ```typescript
-import { PVCClient } from "@reaatech/prompt-version-control";
+import { PVCClient } from '@reaatech/prompt-version-control';
 
-const client = new PVCClient({ apiKey: "pvc_..." });
-const prompt = await client.getPrompt("prompt-id");
+const client = new PVCClient({ apiKey: 'pvc_...' });
+const prompt = await client.getPrompt('prompt-id');
 ```
 
 ## Error Handling
@@ -149,7 +149,7 @@ The SDK uses raw `fetch` under the hood. On failure:
 
 ```typescript
 try {
-  const prompt = await client.getPrompt("nonexistent-id");
+  const prompt = await client.getPrompt('nonexistent-id');
 } catch (err) {
   // err.message will contain the HTTP status and response body
   console.error(err.message);

@@ -94,15 +94,15 @@ pvc prompt get customer-support
 ### Using the SDK
 
 ```typescript
-import { PromptVersionControlClient } from "@reaatech/prompt-version-control";
+import { PromptVersionControlClient } from '@reaatech/prompt-version-control';
 
 const client = new PromptVersionControlClient({
-  baseUrl: "http://localhost:3000",
-  apiKey: "pvc_your-api-key",
+  baseUrl: 'http://localhost:3000',
+  apiKey: 'pvc_your-api-key',
   cache: true,
 });
 
-const prod = await client.getProduction("customer-support");
+const prod = await client.getProduction('customer-support');
 console.log(prod.content);
 ```
 
@@ -124,13 +124,13 @@ console.log(prod.content);
 
 ## Packages
 
-| Package | Description |
-| ------- | ----------- |
+| Package                                                        | Description                                                                    |
+| -------------------------------------------------------------- | ------------------------------------------------------------------------------ |
 | [`@reaatech/prompt-version-control-server`](./packages/server) | API server with prompt CRUD, versioning, eval-gated promotion, A/B deployments |
-| [`@reaatech/prompt-version-control`](./packages/sdk) | TypeScript SDK with retry logic and caching |
-| [`@reaatech/prompt-version-control-cli`](./packages/cli) | `pvc` CLI tool for managing prompts from the terminal |
-| [`@reaatech/prompt-version-control-mcp`](./packages/mcp) | MCP server exposing prompt retrieval to AI agents |
-| [`@reaatech/prompt-version-control-shared`](./packages/shared) | Canonical types, Zod schemas, and utilities |
+| [`@reaatech/prompt-version-control`](./packages/sdk)           | TypeScript SDK with retry logic and caching                                    |
+| [`@reaatech/prompt-version-control-cli`](./packages/cli)       | `pvc` CLI tool for managing prompts from the terminal                          |
+| [`@reaatech/prompt-version-control-mcp`](./packages/mcp)       | MCP server exposing prompt retrieval to AI agents                              |
+| [`@reaatech/prompt-version-control-shared`](./packages/shared) | Canonical types, Zod schemas, and utilities                                    |
 
 ## Architecture
 

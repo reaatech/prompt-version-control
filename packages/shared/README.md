@@ -34,26 +34,26 @@ import {
   renderTemplate,
   generateApiKey,
   type Prompt,
-} from "@reaatech/prompt-version-control-shared";
+} from '@reaatech/prompt-version-control-shared';
 
 // Validate at the boundary
 const raw = JSON.parse(inputJson);
 const input = CreatePromptSchema.parse(raw);
 
 // Hash prompt content
-const checksum = calculateChecksum("You are a helpful assistant. Help with: {{topic}}");
+const checksum = calculateChecksum('You are a helpful assistant. Help with: {{topic}}');
 
 // Render a template with variables
-const result = renderTemplate(
-  "Hello, {{name}}! Your order #{{orderId}} is ready.",
-  { name: "Alice", orderId: "12345" }
-);
-console.log(result.rendered);            // "Hello, Alice! Your order #12345 is ready."
-console.log(result.variablesUsed);       // ["name", "orderId"]
-console.log(result.missingVariables);    // [] (all provided)
+const result = renderTemplate('Hello, {{name}}! Your order #{{orderId}} is ready.', {
+  name: 'Alice',
+  orderId: '12345',
+});
+console.log(result.rendered); // "Hello, Alice! Your order #12345 is ready."
+console.log(result.variablesUsed); // ["name", "orderId"]
+console.log(result.missingVariables); // [] (all provided)
 
 // Generate an API key
-const apiKey = generateApiKey("my-pepper");
+const apiKey = generateApiKey('my-pepper');
 // Returns: { key: "pvc_abc123...", prefix: "pvc_", hash: "<hmac>" }
 ```
 
@@ -65,93 +65,93 @@ All schemas are exported as both a schema (for runtime validation) and an inferr
 
 #### Core Schemas
 
-| Schema | Description |
-|--------|-------------|
-| `IdSchema` | `z.string().cuid2()` — common ID validator |
-| `PaginationSchema` | `{ limit, cursor }` — cursor-based pagination params |
+| Schema                          | Description                                                             |
+| ------------------------------- | ----------------------------------------------------------------------- |
+| `IdSchema`                      | `z.string().cuid2()` — common ID validator                              |
+| `PaginationSchema`              | `{ limit, cursor }` — cursor-based pagination params                    |
 | `PaginatedResponseSchema(item)` | Factory producing `{ data: T[], meta: { limit, nextCursor?, total? } }` |
 
 #### Projects
 
-| Schema | Description |
-|--------|-------------|
-| `CreateProjectSchema` | `{ name, slug, settings? }` |
-| `ProjectSchema` | Full project with id, timestamps |
+| Schema                | Description                      |
+| --------------------- | -------------------------------- |
+| `CreateProjectSchema` | `{ name, slug, settings? }`      |
+| `ProjectSchema`       | Full project with id, timestamps |
 
 #### Prompts & Versions
 
-| Schema | Description |
-|--------|-------------|
-| `CreatePromptSchema` | `{ name, description?, template, variables?, metadata? }` |
-| `UpdatePromptSchema` | Partial of Create, omitting `name` |
-| `PromptSchema` | Full prompt: id, projectId, name, template, archived, timestamps |
-| `CreateVersionSchema` | `{ content, template, variables?, metadata? }` |
-| `VersionSchema` | Full version: id, promptId, number, checksum, timestamps |
+| Schema                | Description                                                      |
+| --------------------- | ---------------------------------------------------------------- |
+| `CreatePromptSchema`  | `{ name, description?, template, variables?, metadata? }`        |
+| `UpdatePromptSchema`  | Partial of Create, omitting `name`                               |
+| `PromptSchema`        | Full prompt: id, projectId, name, template, archived, timestamps |
+| `CreateVersionSchema` | `{ content, template, variables?, metadata? }`                   |
+| `VersionSchema`       | Full version: id, promptId, number, checksum, timestamps         |
 
 #### Tags
 
-| Schema | Description |
-|--------|-------------|
-| `TagNameSchema` | `z.enum(['draft', 'staging', 'production'])` |
+| Schema          | Description                                        |
+| --------------- | -------------------------------------------------- |
+| `TagNameSchema` | `z.enum(['draft', 'staging', 'production'])`       |
 | `MoveTagSchema` | `{ versionId }` — move a tag to a specific version |
-| `TagSchema` | Full tag: promptId, name, versionId, movedAt |
+| `TagSchema`     | Full tag: promptId, name, versionId, movedAt       |
 
 #### Diffing
 
-| Schema | Description |
-|--------|-------------|
-| `DiffRequestSchema` | `{ fromVersion, toVersion }` |
-| `DiffSectionSchema` | `{ type: 'added'|'removed'|'modified', value, lineStart?, lineEnd? }` |
-| `DiffResultSchema` | `{ fromVersion, toVersion, sections: DiffSection[], semanticImpact: 'none'|'minor'|'major' }` |
+| Schema              | Description                                                                |
+| ------------------- | -------------------------------------------------------------------------- |
+| `DiffRequestSchema` | `{ fromVersion, toVersion }`                                               |
+| `DiffSectionSchema` | `{ type: 'added'                                                           | 'removed' | 'modified', value, lineStart?, lineEnd? }` |
+| `DiffResultSchema`  | `{ fromVersion, toVersion, sections: DiffSection[], semanticImpact: 'none' | 'minor'   | 'major' }`                                 |
 
 #### Evaluations
 
-| Schema | Description |
-|--------|-------------|
+| Schema             | Description                                                   |
+| ------------------ | ------------------------------------------------------------- |
 | `EvalStatusSchema` | `z.enum(['pending', 'running', 'passed', 'failed', 'error'])` |
-| `EvaluationSchema` | Full evaluation: id, versionId, status, results, timestamps |
+| `EvaluationSchema` | Full evaluation: id, versionId, status, results, timestamps   |
 
 #### Metrics
 
-| Schema | Description |
-|--------|-------------|
-| `MetricTypeSchema` | `z.enum(['cost', 'latency', 'quality'])` |
+| Schema               | Description                                                       |
+| -------------------- | ----------------------------------------------------------------- |
+| `MetricTypeSchema`   | `z.enum(['cost', 'latency', 'quality'])`                          |
 | `IngestMetricSchema` | `{ versionId, type, name, value, unit, timestamp?, dimensions? }` |
-| `MetricSchema` | Full metric: id, versionId, type, name, value, unit, timestamps |
+| `MetricSchema`       | Full metric: id, versionId, type, name, value, unit, timestamps   |
 
 #### API Keys
 
-| Schema | Description |
-|--------|-------------|
-| `CreateApiKeySchema` | `{ name, permissions?, expiresAt? }` |
-| `ApiKeySchema` | Full key: id, name, prefix, permissions, expiresAt, timestamps |
+| Schema               | Description                                                    |
+| -------------------- | -------------------------------------------------------------- |
+| `CreateApiKeySchema` | `{ name, permissions?, expiresAt? }`                           |
+| `ApiKeySchema`       | Full key: id, name, prefix, permissions, expiresAt, timestamps |
 
 ### App-Level Interfaces
 
-| Interface | Description |
-|-----------|-------------|
-| `AppErrorDetails` | `{ code, status, message, details? }` — structured error shape |
-| `AuditLogEntry` | Full audit trail record with actor, action, resource, and payload diffs |
-| `PromotionResult` | `{ allowed, reason?, evaluations? }` — eval-gated promotion outcome |
-| `TemplateVariable` | `{ type: 'string'|'number'|'boolean'|'enum', required?, default?, enumValues? }` |
-| `RenderedPrompt` | `{ version, content, rendered, variablesUsed, missingVariables, metadata }` |
+| Interface          | Description                                                                 |
+| ------------------ | --------------------------------------------------------------------------- |
+| `AppErrorDetails`  | `{ code, status, message, details? }` — structured error shape              |
+| `AuditLogEntry`    | Full audit trail record with actor, action, resource, and payload diffs     |
+| `PromotionResult`  | `{ allowed, reason?, evaluations? }` — eval-gated promotion outcome         |
+| `TemplateVariable` | `{ type: 'string'                                                           | 'number' | 'boolean' | 'enum', required?, default?, enumValues? }` |
+| `RenderedPrompt`   | `{ version, content, rendered, variablesUsed, missingVariables, metadata }` |
 
 ### Utility Functions
 
-| Function | Signature | Description |
-|----------|-----------|-------------|
-| `calculateChecksum` | `(content: string) => string` | SHA-256 hex hash of content |
-| `hashApiKey` | `(key: string, pepper?: string) => string` | HMAC-SHA-256 with optional pepper |
-| `generateApiKey` | `(pepper?: string) => { key, prefix, hash }` | Generate `pvc_`-prefixed API key |
-| `sleep` | `(ms: number) => Promise<void>` | Promise-based delay |
-| `pick` | `<T, K>(obj: T, keys: K[]) => Pick<T, K>` | Utility object picker |
+| Function            | Signature                                    | Description                       |
+| ------------------- | -------------------------------------------- | --------------------------------- |
+| `calculateChecksum` | `(content: string) => string`                | SHA-256 hex hash of content       |
+| `hashApiKey`        | `(key: string, pepper?: string) => string`   | HMAC-SHA-256 with optional pepper |
+| `generateApiKey`    | `(pepper?: string) => { key, prefix, hash }` | Generate `pvc_`-prefixed API key  |
+| `sleep`             | `(ms: number) => Promise<void>`              | Promise-based delay               |
+| `pick`              | `<T, K>(obj: T, keys: K[]) => Pick<T, K>`    | Utility object picker             |
 
 ### Template Rendering
 
-| Export | Description |
-|--------|-------------|
+| Export                                 | Description                                                                                                                   |
+| -------------------------------------- | ----------------------------------------------------------------------------------------------------------------------------- |
 | `renderTemplate(template, variables?)` | Handlebars interpolation with `noEscape`. Returns `{ rendered: string, variablesUsed: string[], missingVariables: string[] }` |
-| `RenderTemplateResult` | Return type of `renderTemplate` |
+| `RenderTemplateResult`                 | Return type of `renderTemplate`                                                                                               |
 
 ## Usage Patterns
 
@@ -160,7 +160,7 @@ All schemas are exported as both a schema (for runtime validation) and an inferr
 Every schema has a matching type. Use the schema at boundaries and the type everywhere else:
 
 ```typescript
-import { VersionSchema, type Version } from "@reaatech/prompt-version-control-shared";
+import { VersionSchema, type Version } from '@reaatech/prompt-version-control-shared';
 
 function handleResponse(raw: unknown): Version {
   // Parse at the boundary — throws ZodError on invalid data
@@ -171,12 +171,11 @@ function handleResponse(raw: unknown): Version {
 ### Template Rendering
 
 ```typescript
-import { renderTemplate } from "@reaatech/prompt-version-control-shared";
+import { renderTemplate } from '@reaatech/prompt-version-control-shared';
 
-const result = renderTemplate(
-  "You are a {{role}}. Respond to: {{query}}",
-  { role: "support agent" }
-);
+const result = renderTemplate('You are a {{role}}. Respond to: {{query}}', {
+  role: 'support agent',
+});
 
 // result.rendered === "You are a support agent. Respond to: "
 // result.variablesUsed === ["role"]
@@ -186,7 +185,7 @@ const result = renderTemplate(
 ### API Key Generation & Verification
 
 ```typescript
-import { generateApiKey, hashApiKey } from "@reaatech/prompt-version-control-shared";
+import { generateApiKey, hashApiKey } from '@reaatech/prompt-version-control-shared';
 
 const pepper = process.env.API_KEY_PEPPER;
 
