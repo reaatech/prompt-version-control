@@ -19,7 +19,10 @@ export class AuditService {
         },
       });
     } catch (err) {
-      logger.error({ err, entry }, 'failed to write audit log');
+      logger.error(
+        { err, action: entry.action, requestId: entry.requestId },
+        'failed to write audit log',
+      );
     }
   }
 }
