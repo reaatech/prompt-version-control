@@ -1,6 +1,6 @@
 {
   "name": "@reaatech/prompt-version-control-server",
-  "version": "0.1.0",
+  "version": "0.2.0",
   "description": "Prompt Version Control API server",
   "license": "MIT",
   "author": "Rick Somers <rick@reaatech.com> (https://reaatech.com)",
