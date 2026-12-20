@@ -49,7 +49,7 @@
     "clean": "rm -rf dist coverage .turbo *.tsbuildinfo"
   },
   "dependencies": {
-    "@modelcontextprotocol/sdk": "^1.0.0",
+    "@modelcontextprotocol/sdk": "^1.32.0",
     "@reaatech/prompt-version-control-shared": "workspace:*",
     "@reaatech/prompt-version-control": "workspace:*",
     "zod": "^3.22.0"
