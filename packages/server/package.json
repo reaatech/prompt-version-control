@@ -58,7 +58,7 @@
   },
   "dependencies": {
     "@hono/node-server": "^2.1.13",
-    "@hono/zod-validator": "^0.9.1",
+    "@hono/zod-validator": "^0.9.2",
     "@prisma/client": "^5.22.0",
     "@reaatech/prompt-version-control-shared": "workspace:*",
     "hono": "^4.13.16",
